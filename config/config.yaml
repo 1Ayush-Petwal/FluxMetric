@@ -1,0 +1,22 @@
+churn:
+  algorithm: "xgboost"
+  test_size: 0.2
+  cv_folds: 5
+  model_path: "models/churn_model.pkl"
+  target_col: "churned"
+  snapshot_date: "2024-01-01"
+
+forecasting:
+  model_type: "prophet"
+  date_col: "date"
+  target_col: "revenue"
+  freq: "W"
+  forecast_periods: 12
+  model_path: "models/forecast_model.pkl"
+
+mlflow:
+  experiment_name: "predictive_analytics"
+  tracking_uri: "sqlite:///mlflow.db"
+
+dashboard:
+  port: 8050
